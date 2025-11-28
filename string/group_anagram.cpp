@@ -1,16 +1,14 @@
 vector<vector<string>> groupAnagrams(vector<string>& strs) {
     unordered_map<string, vector<string>> mp;
 
-    for (const string& str : strs) {
-        string key = str;
+    for(auto s: strs) {
+        string key = s;
         sort(key.begin(), key.end());
-        mp[key].push_back(str);
+        mp[key].push_back(s);
     }
 
-    vector<vector<string>> result;
-    for (auto& entry : mp) {
-        result.push_back(move(entry.second));
-    }
-    
-    return result;
+    vector<vector<string>> ans;
+    for(auto pair:mp) ans.push_back(pair.second);
+
+    return ans;
 }

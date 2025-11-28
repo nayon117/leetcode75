@@ -1,12 +1,10 @@
-
 int strStr(string haystack, string needle) {
-    if (needle.empty()) return 0;
-    int hLen = haystack.length();
-    int nLen = needle.length();
-    for (int i = 0; i <= hLen - nLen; ++i) {
-        if (haystack.substr(i, nLen) == needle) {
-            return i;
-        }
+    if(needle.empty()) return 0;
+    int hlen = haystack.size();
+    int nlen = needle.size();
+
+    for(int i = 0; i <= hlen - nlen ; i++) {
+        if(haystack.substr(i, nlen) == needle) return i;
     }
     return -1;
 }
